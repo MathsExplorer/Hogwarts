@@ -19,14 +19,14 @@
     <nav aria-label="页面导航" data-i18n-aria="nav.label">
       <a href="../../index.html" data-i18n="home">Index</a>
       <a href="../index.html" data-i18n="courses">Courses</a>
-      <a href="index.html" data-i18n="sub1">黑魔法防御术</a>
+      <a href="index.html" data-i18n="darkArts">黑魔法防御术</a>
     </nav>
   </div>
 
   <nav class="crumbs" aria-label="面包屑" data-i18n-aria="crumb.label">
     <a href="../../index.html" data-i18n="home">首页</a><span class="sep">/</span>
     <a href="../index.html" data-i18n="courses">全部课程</a><span class="sep">/</span>
-    <a href="index.html" data-i18n="sub1">黑魔法防御术</a><span class="sep">/</span>
+    <a href="index.html" data-i18n="darkArts">黑魔法防御术</a><span class="sep">/</span>
     <span id="crumb">&hellip;</span>
   </nav>
 
@@ -121,7 +121,7 @@
       try {
         const items = (window.LESSONS || []).slice()
                         .sort((a, b) => Number(a.index) - Number(b.index));
-        if (!items.length) throw new Error(I.pick('未找到课时数据（sub1/index.js）', 'No lecture data found (subject/sub1/index.js)'));
+        if (!items.length) throw new Error(I.pick('未找到课时数据（defence-against-the-dark-arts/index.js）', 'No lecture data found (subject/defence-against-the-dark-arts/index.js)'));
 
         let pos = items.findIndex((x) => String(x.index) === String(n));
         if (pos < 0) pos = 0;

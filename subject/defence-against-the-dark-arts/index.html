@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title data-i18n-title="title.sub1">黑魔法防御术 · 霍格沃兹公开课</title>
+<title data-i18n-title="title.darkArts">黑魔法防御术 · 霍格沃兹公开课</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -19,19 +19,19 @@
     <nav aria-label="页面导航" data-i18n-aria="nav.label">
       <a href="../../index.html" data-i18n="home">Index</a>
       <a href="../index.html" data-i18n="courses">Courses</a>
-      <a class="current" href="index.html" data-i18n="sub1">黑魔法防御术</a>
+      <a class="current" href="index.html" data-i18n="darkArts">黑魔法防御术</a>
     </nav>
   </div>
 
   <nav class="crumbs" aria-label="面包屑" data-i18n-aria="crumb.label">
     <a href="../../index.html" data-i18n="home">首页</a><span class="sep">/</span>
     <a href="../index.html" data-i18n="courses">全部课程</a><span class="sep">/</span>
-    <span data-i18n="sub1">黑魔法防御术</span>
+    <span data-i18n="darkArts">黑魔法防御术</span>
   </nav>
 
   <header class="masthead">
-    <h1 data-i18n="sub1">黑魔法防御术</h1>
-    <p class="lede" data-i18n-html="sub1.lede">Defence Against the Dark Arts &middot; 阿特拉斯 教授<br>共 <span id="count">&mdash;</span> 讲。点开一讲，读一段讲义。</p>
+    <h1 data-i18n="darkArts">黑魔法防御术</h1>
+    <p class="lede" data-i18n-html="darkArts.lede">Defence Against the Dark Arts &middot; 阿特拉斯 教授<br>共 <span id="count">&mdash;</span> 讲。点开一讲，读一段讲义。</p>
     <div class="rule"></div>
   </header>
 
@@ -68,7 +68,7 @@
     $('#count').textContent = items.length;
 
     if (!items.length) {
-      listEl.innerHTML = '<div class="empty">' + I.t('sub1.empty') + '</div>';
+      listEl.innerHTML = '<div class="empty">' + I.t('darkArts.empty') + '</div>';
     } else {
       listEl.innerHTML = items.map((it) => {
         const title = isEN

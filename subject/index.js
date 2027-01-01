@@ -4,28 +4,28 @@ window.SUBJECTS = [
     sub_cn: "黑魔法防御术",
     t_en: "Prof. Atlas",
     t_cn: "阿特拉斯 教授",
-    path: "sub1/index.html",
+    path: "defence-against-the-dark-arts/index.html",
     desc: "面对黑暗的艺术，先要认识黑暗。从狼人到摄魂怪，本课程逐一辨认那些徘徊在传说边缘的存在，理解恐惧的来处，也理解智慧的去处。",
     desc_en: "The art of facing darkness begins by knowing it. From werewolves to Dementors, this course examines the creatures that linger at the edge of legend — where fear comes from, and where wisdom leads."
   },
   {
-    sub_en: "Linear Algebra",
-    sub_cn: "线性代数",
+    sub_en: "Potions",
+    sub_cn: "魔药学",
     t_en: "Prof. Emmy Noether",
     t_cn: "艾米·诺特 教授",
-    path: "sub2/index.html",
+    path: "potions/index.html",
     soon: true,
-    desc: "向量、空间与变换的语言。线性代数是把复杂问题摊平成可以计算的结构——在看似抽象的符号背后，是理解世界如何变化的钥匙。",
-    desc_en: "The language of vectors, space, and transformation. Linear algebra flattens complex problems into structures that can be computed — behind its abstract symbols lies the key to how the world changes."
+    desc: "坩埚、药材与火候之间的精确秩序。魔药学把看似玄妙的转化拆解为可以重复的配方——在每一滴药剂的背后，是耐心、分寸，以及对物质脾性的体察。",
+    desc_en: "The exacting order of cauldrons, ingredients, and heat. Potions turns seemingly arcane transformations into repeatable recipes — behind every drop lies patience, measure, and an attentiveness to the temperament of matter."
   },
   {
-    sub_en: "Academic Writing",
-    sub_cn: "学术写作",
+    sub_en: "Charms",
+    sub_cn: "魔咒学",
     t_en: "Prof. Virginia Woolf",
     t_cn: "弗吉尼亚·伍尔夫 教授",
-    path: "sub3/index.html",
+    path: "charms/index.html",
     soon: true,
-    desc: "把思考变成可以被阅读的文字。从提出问题到建立论证，从结构到声音，写作不是思想的装饰，而是思想本身得以澄清的过程。",
-    desc_en: "Turning thought into text that can be read. From asking a question to building an argument, from structure to voice, writing is not decoration for ideas but the very process by which they become clear."
+    desc: "以手势与言语唤起变化。魔咒学研究词句如何作用于世界：从悬浮到守护，咒语不是支配，而是与万物达成一种被听懂的默契。",
+    desc_en: "Calling forth change with gesture and voice. Charms studies how words act upon the world: from levitation to protection, a spell is not dominion but an agreement made audible."
   }
 ];

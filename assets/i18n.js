@@ -31,7 +31,7 @@
     /* 页面标题 */
     'title.home':    ['霍格沃兹 · 公开课', 'Hogwarts · Open Courses'],
     'title.courses': ['全部课程 · 霍格沃兹公开课', 'All Courses · Hogwarts Open Courses'],
-    'title.sub1':    ['黑魔法防御术 · 霍格沃兹公开课', 'Defence Against the Dark Arts · Hogwarts Open Courses'],
+    'title.darkArts':    ['黑魔法防御术 · 霍格沃兹公开课', 'Defence Against the Dark Arts · Hogwarts Open Courses'],
     'title.lesson':  ['课程内容 · 霍格沃兹公开课', 'Lecture · Hogwarts Open Courses'],
 
     /* 通用 */
@@ -40,7 +40,7 @@
     'pager.label':   ['上一讲 / 下一讲', 'Previous / Next lecture'],
     'home':          ['首页', 'Index'],
     'courses':       ['全部课程', 'Courses'],
-    'sub1':          ['黑魔法防御术', 'Defence Against the Dark Arts'],
+    'darkArts':          ['黑魔法防御术', 'Defence Against the Dark Arts'],
     'hogwarts':      ['霍格沃兹', 'Hogwarts'],
     'contents':      ['Contents', 'Contents'],
     'begin':         ['Begin here', 'Begin here'],
@@ -73,12 +73,12 @@
                       'No courses yet. Add them in <code>subject/index.js</code>.'],
 
     /* 课时列表页 */
-    'sub1.lede': [
+    'darkArts.lede': [
       'Defence Against the Dark Arts &middot; 阿特拉斯 教授<br>共 <span id="count">&mdash;</span> 讲。点开一讲，读一段讲义。',
       'Prof. Atlas<br><span id="count">&mdash;</span> lectures. Open one to read its notes.'
     ],
-    'sub1.empty': ['暂无课时，请在 <code>sub1/index.js</code> 中添加。',
-                   'No lectures yet. Add them in <code>subject/sub1/index.js</code>.'],
+    'darkArts.empty': ['暂无课时，请在 <code>defence-against-the-dark-arts/index.js</code> 中添加。',
+                   'No lectures yet. Add them in <code>subject/defence-against-the-dark-arts/index.js</code>.'],
     'lecture.no': ['第 ', 'Lecture '],
     'lecture.label': ['Lecture ', 'Lecture '],
 
@@ -89,8 +89,8 @@
     'prev':           ['← 上一讲', '← Previous'],
     'next':           ['下一讲 →', 'Next →'],
     'err.load':       ['内容加载失败：', 'Failed to load content: '],
-    'err.check':      ['请检查 <code>sub1/index.js</code> 中的 <code>textPath</code> 路径是否正确。',
-                       'Check that the <code>textPath</code> in <code>subject/sub1/index.js</code> is correct.']
+    'err.check':      ['请检查 <code>defence-against-the-dark-arts/index.js</code> 中的 <code>textPath</code> 路径是否正确。',
+                       'Check that the <code>textPath</code> in <code>subject/defence-against-the-dark-arts/index.js</code> is correct.']
   };
 
   const idx = () => (lang === 'en' ? 1 : 0);

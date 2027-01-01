@@ -1,6 +1,6 @@
 /* 第二讲讲义 · 认识摄魂怪
  * 约定：以 # / ## / - 开头的行会被解析为标题和列表
- * 键名必须与 sub1/index.js 中的 index 一致（字符串） */
+ * 键名必须与 defence-against-the-dark-arts/index.js 中的 index 一致（字符串） */
 window.LESSON_TEXT = window.LESSON_TEXT || {};
 
 window.LESSON_TEXT["2"] = `
