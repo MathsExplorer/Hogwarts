@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n-title="title.lesson">课程内容 · 霍格沃兹公开课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/874/main/result.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+<main class="page page-enter">
+
+  <div class="topline">
+    <span class="eyebrow">Hogwarts &middot; Lecture &middot; MMXXVI</span>
+    <nav aria-label="页面导航" data-i18n-aria="nav.label">
+      <a href="../../index.html" data-i18n="home">Index</a>
+      <a href="../index.html" data-i18n="courses">Courses</a>
+      <a href="index.html" data-i18n="sub1">黑魔法防御术</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="面包屑" data-i18n-aria="crumb.label">
+    <a href="../../index.html" data-i18n="home">首页</a><span class="sep">/</span>
+    <a href="../index.html" data-i18n="courses">全部课程</a><span class="sep">/</span>
+    <a href="index.html" data-i18n="sub1">黑魔法防御术</a><span class="sep">/</span>
+    <span id="crumb">&hellip;</span>
+  </nav>
+
+  <header class="lesson-head">
+    <span class="lesson-tag" id="tag">LECTURE</span>
+    <h1 id="title" data-i18n="loading">加载中&hellip;</h1>
+    <p class="en" id="subtitle"></p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="video" id="video"></div>
+  <p class="video-fallback" id="fallback" hidden>
+    <span data-i18n="video.fallback">播放器无法加载？</span><a id="fallback-link" href="#" target="_blank" rel="noopener" data-i18n="video.open">在新窗口打开 &rarr;</a>
+  </p>
+
+  <article id="content"></article>
+
+  <nav class="pager" id="pager" aria-label="上一讲 / 下一讲" data-i18n-aria="pager.label"></nav>
+
+  <footer>
+    <span>Open courses &middot; Continuously revised</span>
+    <span>MMXXVI</span>
+  </footer>
+
+</main>
+
+<script src="../../assets/i18n.js"></script>
+<script src="./index.js"></script>
+<script>
+  (function () {
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const I = window.HOGWARTS_I18N;
+    const isEN = I.lang === 'en';
+    const $ = (sel) => document.querySelector(sel);
+
+    /* 从嵌入地址推导出可在新窗口打开的正常网页地址 */
+    function deriveWatchUrl(embedUrl) {
+      if (!embedUrl) return '';
+      try {
+        const u = new URL(embedUrl, location.href);
+        const bv = u.searchParams.get('bvid');
+        if (bv) return 'https://www.bilibili.com/video/' + bv;
+        const m = u.pathname.match(/\/embed\/([^/?#]+)/);
+        if (m) return 'https://www.youtube.com/watch?v=' + m[1];
+      } catch (_) {}
+      return embedUrl;
+    }
+
+    /* 动态加载讲义 JS */
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload  = () => resolve();
+        s.onerror = () => reject(new Error(I.pick('无法加载 ', 'Failed to load ') + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    /* 纯文本 → HTML；支持 # / ## / - / **加粗** */
+    function inlineFormat(s) {
+      return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+    function renderText(src) {
+      const lines = src.replace(/\r/g, '').split('\n');
+      let html = '', para = [], list = [];
+
+      const flushPara = () => { if (para.length) { html += '<p>' + inlineFormat(para.join(' ')) + '</p>'; para = []; } };
+      const flushList = () => { if (list.length) { html += '<ul>' + list.map(x => '<li>' + inlineFormat(x) + '</li>').join('') + '</ul>'; list = []; } };
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) { flushPara(); flushList(); continue; }
+        if (line.startsWith('## ')) { flushPara(); flushList(); html += '<h3>' + inlineFormat(line.slice(3)) + '</h3>'; continue; }
+        if (line.startsWith('# '))  { flushPara(); flushList(); html += '<h2>' + inlineFormat(line.slice(2)) + '</h2>'; continue; }
+        if (line.startsWith('- '))  { flushPara(); list.push(line.slice(2)); continue; }
+        para.push(line);
+      }
+      flushPara(); flushList();
+      return html || '<p>' + I.t('text.empty') + '</p>';
+    }
+
+    /* 主流程 */
+    (async () => {
+      const contentEl  = $('#content');
+      const videoEl    = $('#video');
+      const fallbackEl = $('#fallback');
+      const fallbackA  = $('#fallback-link');
+      const n = new URLSearchParams(location.search).get('n');
+
+      try {
+        const items = (window.LESSONS || []).slice()
+                        .sort((a, b) => Number(a.index) - Number(b.index));
+        if (!items.length) throw new Error(I.pick('未找到课时数据（sub1/index.js）', 'No lecture data found (subject/sub1/index.js)'));
+
+        let pos = items.findIndex((x) => String(x.index) === String(n));
+        if (pos < 0) pos = 0;
+        const it = items[pos];
+
+        const labelOf = (x) => isEN
+          ? (x.title_en || x.title_cn || ('Lecture ' + x.index))
+          : (x.title_cn || x.title_en || ('第 ' + x.index + ' 讲'));
+        const title = labelOf(it);
+
+        document.title              = title + I.pick(' · 霍格沃兹公开课', ' · Hogwarts Open Courses');
+        $('#crumb').textContent     = I.t('lecture.no') + it.index;
+        $('#tag').textContent       = 'LECTURE ' + String(it.index).padStart(2, '0');
+        $('#title').textContent     = title;
+        $('#subtitle').textContent  = (!isEN && it.title_cn && it.title_en) ? it.title_en : '';
+
+        /* 视频 */
+        if (it.link) {
+          videoEl.innerHTML =
+            `<iframe src="${esc(it.link)}" title="${esc(title)}"
+                     scrolling="no" frameborder="no"
+                     allowfullscreen
+                     allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+                     sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts allow-popups allow-presentation">
+             </iframe>`;
+
+          const watch = deriveWatchUrl(it.link);
+          if (watch) {
+            fallbackA.href = watch;
+            fallbackEl.hidden = false;
+          }
+        } else {
+          videoEl.remove();
+        }
+
+        /* 讲义 */
+        if (it.textPath) {
+          window.LESSON_TEXT = {};
+          window.LESSON_TEXT_EN = {};
+          await loadScript(it.textPath);
+          const bank = isEN ? window.LESSON_TEXT_EN : window.LESSON_TEXT;
+          const raw = (bank && bank[String(it.index)]) || '';
+          contentEl.innerHTML = renderText(raw);
+        } else {
+          contentEl.innerHTML = '<p>' + I.t('text.empty') + '</p>';
+        }
+
+        /* 上一讲 / 下一讲 */
+        const prev = items[pos - 1];
+        const next = items[pos + 1];
+        $('#pager').innerHTML = [
+          prev
+            ? `<a class="prev" href="lesson.html?n=${encodeURIComponent(prev.index)}">
+                 <span>${I.t('prev')}</span>${esc(labelOf(prev))}
+               </a>`
+            : `<span class="ghost"></span>`,
+          next
+            ? `<a class="next" href="lesson.html?n=${encodeURIComponent(next.index)}">
+                 <span>${I.t('next')}</span>${esc(labelOf(next))}
+               </a>`
+            : `<span class="ghost"></span>`
+        ].join('');
+        I.decorateLinks();
+
+      } catch (err) {
+        contentEl.innerHTML = `
+          <div class="error">
+            ${I.t('err.load')}${esc(err.message)}<br />
+            ${I.t('err.check')}
+          </div>`;
+      }
+    })();
+  })();
+</script>
+</body>
+</html>

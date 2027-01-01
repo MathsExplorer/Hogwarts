@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n-title="title.sub1">黑魔法防御术 · 霍格沃兹公开课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/874/main/result.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+<main class="page page-enter">
+
+  <div class="topline">
+    <span class="eyebrow">Hogwarts &middot; Course &middot; MMXXVI</span>
+    <nav aria-label="页面导航" data-i18n-aria="nav.label">
+      <a href="../../index.html" data-i18n="home">Index</a>
+      <a href="../index.html" data-i18n="courses">Courses</a>
+      <a class="current" href="index.html" data-i18n="sub1">黑魔法防御术</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="面包屑" data-i18n-aria="crumb.label">
+    <a href="../../index.html" data-i18n="home">首页</a><span class="sep">/</span>
+    <a href="../index.html" data-i18n="courses">全部课程</a><span class="sep">/</span>
+    <span data-i18n="sub1">黑魔法防御术</span>
+  </nav>
+
+  <header class="masthead">
+    <h1 data-i18n="sub1">黑魔法防御术</h1>
+    <p class="lede" data-i18n-html="sub1.lede">Defence Against the Dark Arts &middot; 阿特拉斯 教授<br>共 <span id="count">&mdash;</span> 讲。点开一讲，读一段讲义。</p>
+    <div class="rule"></div>
+  </header>
+
+  <section id="lectures" aria-labelledby="lectures-title">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="lectures-title" data-i18n="lectures">Lectures</h2>
+      <span class="aside" data-i18n="selectLecture">Select a lecture</span>
+    </div>
+    <ol class="entries" id="list"></ol>
+  </section>
+
+  <footer>
+    <span>Open courses &middot; Continuously revised</span>
+    <span>MMXXVI</span>
+  </footer>
+
+</main>
+
+<script src="../../assets/i18n.js"></script>
+<script src="./index.js"></script>
+<script>
+  (function () {
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const I = window.HOGWARTS_I18N;
+    const isEN = I.lang === 'en';
+
+    const $ = (sel) => document.querySelector(sel);
+    const items = (window.LESSONS || []).slice()
+                    .sort((a, b) => Number(a.index) - Number(b.index));
+    const listEl = $('#list');
+
+    $('#count').textContent = items.length;
+
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty">' + I.t('sub1.empty') + '</div>';
+    } else {
+      listEl.innerHTML = items.map((it) => {
+        const title = isEN
+          ? esc(it.title_en || it.title_cn || ('Lecture ' + it.index))
+          : esc(it.title_cn || it.title_en || ('第 ' + it.index + ' 讲'));
+        const en = isEN ? '' : esc(it.title_en || '');
+        const desc = esc(isEN ? (it.desc_en || it.desc || '') : (it.desc || ''));
+        const n = String(it.index).padStart(2, '0');
+        const lecLabel = I.t('lecture.label') + n;
+
+        return `
+          <li class="entry">
+            <button class="entry-trigger" type="button" aria-expanded="false">
+              <span class="no">${n}</span>
+              <span>
+                <span class="title">${title}</span>
+                <span class="meta">${en ? en + '<span class="years">' + lecLabel + '</span>' : lecLabel}</span>
+              </span>
+            </button>
+            <div class="entry-panel"><div class="entry-panel-inner"><div class="entry-body">
+              ${desc ? '<p>' + desc + '</p>' : ''}
+              <a class="enter-link" href="lesson.html?n=${encodeURIComponent(it.index)}">${I.t('enterLecture')}</a>
+            </div></div></div>
+          </li>`;
+      }).join('');
+    }
+
+    /* 手风琴：一次只展开一个 */
+    const entries = Array.from(listEl.querySelectorAll('.entry'));
+    entries.forEach((entry) => {
+      const trigger = entry.querySelector('.entry-trigger');
+      trigger.addEventListener('click', () => {
+        const wasOpen = entry.classList.contains('is-open');
+        entries.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.entry-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          entry.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

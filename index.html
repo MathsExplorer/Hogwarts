@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n-title="title.home">霍格沃兹 · 公开课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/874/main/result.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+<main class="page page-enter">
+
+  <div class="topline">
+    <span class="eyebrow">Hogwarts &middot; MMXXVI</span>
+    <nav aria-label="页面导航" data-i18n-aria="nav.label">
+      <a href="#contents" data-i18n="contents">Courses</a>
+      <a href="#colophon" data-i18n="colophon">Colophon</a>
+    </nav>
+  </div>
+
+  <header class="masthead">
+    <h1 data-i18n="hogwarts">霍格沃兹</h1>
+    <p class="lede" data-i18n-html="home.lede">A school of thought, open to all who wish to learn.<br>几门课，几位老师，一条通往理解世界的路。</p>
+    <div class="rule"></div>
+  </header>
+
+  <section id="contents" aria-labelledby="contents-title">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="contents-title" data-i18n="contents">Contents</h2>
+      <span class="aside" data-i18n="begin">Begin here</span>
+    </div>
+    <ol class="toc" id="toc"></ol>
+    <a class="enter-link" href="./subject/index.html" data-i18n-html="browseAll">浏览全部课程 &rarr;</a>
+  </section>
+
+  <section id="colophon" aria-labelledby="colophon-title">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2 id="colophon-title" data-i18n="colophon">Colophon</h2>
+    </div>
+    <p style="max-width:72em;color:var(--soft);font-size:15px;line-height:1.9;margin:0;" data-i18n-html="home.colophon">
+      这里是一间公开的课堂。课程按学科编排，讲义随讲次展开；<br>
+      点开任意一门，便从第一讲读起。内容持续修订，不设期限。
+    </p>
+  </section>
+
+  <footer id="colophon-foot">
+    <span>Open courses &middot; Continuously revised</span>
+    <span>MMXXVI</span>
+  </footer>
+
+</main>
+
+<script src="./assets/i18n.js"></script>
+<script src="./subject/index.js"></script>
+<script>
+  (function () {
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const I = window.HOGWARTS_I18N;
+    const isEN = I.lang === 'en';
+    const items = window.SUBJECTS || [];
+    const toc = document.querySelector('#toc');
+
+    toc.innerHTML = items.map((it, i) => {
+      const title = isEN
+        ? esc(it.sub_en || it.sub_cn || ('Course ' + (i + 1)))
+        : esc(it.sub_cn || it.sub_en || ('课程 ' + (i + 1)));
+      const sub = isEN ? esc(it.t_en || '') : esc(it.sub_en || '');
+      const no = String(i + 1).padStart(2, '0');
+      if (it.soon) {
+        return `
+          <li class="toc-soon">
+            <span class="no">${no}</span>
+            <span class="title">${title}</span>
+            <span class="sub">${sub}</span>
+            <span class="arrow">${I.t('soon')}</span>
+          </li>`;
+      }
+      return `
+        <li>
+          <a href="./subject/${esc(it.path)}">
+            <span class="no">${no}</span>
+            <span class="title">${title}</span>
+            <span class="sub">${sub}</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </li>`;
+    }).join('');
+  })();
+</script>
+</body>
+</html>

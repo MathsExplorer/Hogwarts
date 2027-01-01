@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n-title="title.courses">全部课程 · 霍格沃兹公开课</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/874/main/result.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+<main class="page page-enter">
+
+  <div class="topline">
+    <span class="eyebrow">Hogwarts &middot; Courses &middot; MMXXVI</span>
+    <nav aria-label="页面导航" data-i18n-aria="nav.label">
+      <a href="../index.html" data-i18n="home">Index</a>
+      <a class="current" href="index.html" data-i18n="courses">Courses</a>
+    </nav>
+  </div>
+
+  <header class="masthead">
+    <h1 data-i18n="courses">全部课程</h1>
+    <p class="lede" data-i18n-html="courses.lede">A few subjects, a few voices.<br>共 <span id="count">&mdash;</span> 门课程，点开一门，从第一讲读起。</p>
+    <div class="rule"></div>
+  </header>
+
+  <section id="curriculum" aria-labelledby="curriculum-title">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="curriculum-title" data-i18n="curriculum">Curriculum</h2>
+      <span class="aside" data-i18n="selectCourse">Select a course</span>
+    </div>
+    <ol class="entries" id="list"></ol>
+  </section>
+
+  <footer>
+    <span>Open courses &middot; Continuously revised</span>
+    <span>MMXXVI</span>
+  </footer>
+
+</main>
+
+<script src="../assets/i18n.js"></script>
+<script src="./index.js"></script>
+<script>
+  (function () {
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const I = window.HOGWARTS_I18N;
+    const isEN = I.lang === 'en';
+
+    const $ = (sel) => document.querySelector(sel);
+    const items = window.SUBJECTS || [];
+    const listEl = $('#list');
+
+    $('#count').textContent = items.length;
+
+    if (!items.length) {
+      listEl.innerHTML = '<div class="empty">' + I.t('courses.empty') + '</div>';
+    } else {
+      listEl.innerHTML = items.map((it, i) => {
+        const title = isEN
+          ? esc(it.sub_en || it.sub_cn || ('Course ' + (i + 1)))
+          : esc(it.sub_cn || it.sub_en || ('课程 ' + (i + 1)));
+        const meta = isEN
+          ? esc(it.t_en || '')
+          : esc(it.sub_en || '');
+        const teacher = isEN
+          ? ''
+          : [it.t_cn, it.t_en].filter(Boolean).map(esc).join(' · ');
+        const desc = esc(isEN ? (it.desc_en || it.desc || '') : (it.desc || ''));
+        const action = it.soon
+          ? '<span class="soon">' + I.t('comingSoon') + '</span>'
+          : '<a class="enter-link" href="' + esc(it.path) + '">' + I.t('enterCourse') + '</a>';
+
+        return `
+          <li class="entry">
+            <button class="entry-trigger" type="button" aria-expanded="false">
+              <span class="no">${String(i + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="title">${title}</span>
+                <span class="meta">${meta}${teacher ? '<span class="years">' + teacher + '</span>' : ''}</span>
+              </span>
+            </button>
+            <div class="entry-panel"><div class="entry-panel-inner"><div class="entry-body">
+              ${desc ? '<p>' + desc + '</p>' : ''}
+              ${action}
+            </div></div></div>
+          </li>`;
+      }).join('');
+    }
+
+    /* 手风琴：一次只展开一个 */
+    const entries = Array.from(listEl.querySelectorAll('.entry'));
+    entries.forEach((entry) => {
+      const trigger = entry.querySelector('.entry-trigger');
+      trigger.addEventListener('click', () => {
+        const wasOpen = entry.classList.contains('is-open');
+        entries.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.entry-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          entry.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
