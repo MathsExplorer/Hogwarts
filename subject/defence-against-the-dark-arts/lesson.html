@@ -52,9 +52,8 @@
 <script src="./index.js"></script>
 <script>
   (function () {
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
-      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const I = window.HOGWARTS_I18N;
+    const esc = I.esc;
     const isEN = I.lang === 'en';
     const $ = (sel) => document.querySelector(sel);
 

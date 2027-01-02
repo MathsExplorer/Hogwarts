@@ -96,6 +96,27 @@
   const idx = () => (lang === 'en' ? 1 : 0);
   const t = (key) => (DICT[key] ? DICT[key][idx()] : key);
   const pick = (zh, en) => (lang === 'en' ? en : zh);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* 手风琴：一次只展开一项 */
+  function bindAccordion(root) {
+    const entries = Array.from(root.querySelectorAll('.entry'));
+    entries.forEach((entry) => {
+      const trigger = entry.querySelector('.entry-trigger');
+      trigger.addEventListener('click', () => {
+        const wasOpen = entry.classList.contains('is-open');
+        entries.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.entry-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          entry.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
 
   /* 替换静态文案 */
   function applyStatic() {
@@ -168,7 +189,7 @@
     });
   }
 
-  window.HOGWARTS_I18N = { get lang() { return lang; }, t, pick, decorateLinks, DICT };
+  window.HOGWARTS_I18N = { get lang() { return lang; }, t, pick, esc, bindAccordion, decorateLinks, DICT };
   applyStatic();
   injectSwitch();
   if (document.readyState === 'loading') {

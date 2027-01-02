@@ -49,9 +49,8 @@
 <script src="./index.js"></script>
 <script>
   (function () {
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
-      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const I = window.HOGWARTS_I18N;
+    const esc = I.esc;
     const isEN = I.lang === 'en';
 
     const $ = (sel) => document.querySelector(sel);
@@ -95,22 +94,7 @@
       }).join('');
     }
 
-    /* 手风琴：一次只展开一个 */
-    const entries = Array.from(listEl.querySelectorAll('.entry'));
-    entries.forEach((entry) => {
-      const trigger = entry.querySelector('.entry-trigger');
-      trigger.addEventListener('click', () => {
-        const wasOpen = entry.classList.contains('is-open');
-        entries.forEach((other) => {
-          other.classList.remove('is-open');
-          other.querySelector('.entry-trigger').setAttribute('aria-expanded', 'false');
-        });
-        if (!wasOpen) {
-          entry.classList.add('is-open');
-          trigger.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
+    I.bindAccordion(listEl);
   })();
 </script>
 </body>

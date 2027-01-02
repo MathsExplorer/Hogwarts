@@ -43,7 +43,7 @@
       <span class="num">02</span>
       <h2 id="colophon-title" data-i18n="colophon">Colophon</h2>
     </div>
-    <p style="max-width:72em;color:var(--soft);font-size:15px;line-height:1.9;margin:0;" data-i18n-html="home.colophon">
+    <p class="colophon-note" data-i18n-html="home.colophon">
       这里是一间公开的课堂。课程按学科编排，讲义随讲次展开；<br>
       点开任意一门，便从第一讲读起。内容持续修订，不设期限。
     </p>
@@ -60,9 +60,8 @@
 <script src="./subject/index.js"></script>
 <script>
   (function () {
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
-      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const I = window.HOGWARTS_I18N;
+    const esc = I.esc;
     const isEN = I.lang === 'en';
     const items = window.SUBJECTS || [];
     const toc = document.querySelector('#toc');
@@ -72,25 +71,14 @@
         ? esc(it.sub_en || it.sub_cn || ('Course ' + (i + 1)))
         : esc(it.sub_cn || it.sub_en || ('课程 ' + (i + 1)));
       const sub = isEN ? esc(it.t_en || '') : esc(it.sub_en || '');
-      const no = String(i + 1).padStart(2, '0');
-      if (it.soon) {
-        return `
-          <li class="toc-soon">
-            <span class="no">${no}</span>
-            <span class="title">${title}</span>
-            <span class="sub">${sub}</span>
-            <span class="arrow">${I.t('soon')}</span>
-          </li>`;
-      }
-      return `
-        <li>
-          <a href="./subject/${esc(it.path)}">
-            <span class="no">${no}</span>
-            <span class="title">${title}</span>
-            <span class="sub">${sub}</span>
-            <span class="arrow">&rarr;</span>
-          </a>
-        </li>`;
+      const inner =
+        `<span class="no">${String(i + 1).padStart(2, '0')}</span>` +
+        `<span class="title">${title}</span>` +
+        `<span class="sub">${sub}</span>` +
+        `<span class="arrow">${it.soon ? I.t('soon') : '&rarr;'}</span>`;
+      return it.soon
+        ? `<li class="toc-soon">${inner}</li>`
+        : `<li><a href="./subject/${esc(it.path)}">${inner}</a></li>`;
     }).join('');
   })();
 </script>

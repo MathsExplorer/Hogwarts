@@ -1,6 +1,4 @@
-/* 第三讲讲义 · 守护神咒
- * 约定：以 # / ## / - 开头的行会被解析为标题和列表
- * 键名必须与 defence-against-the-dark-arts/index.js 中的 index 一致（字符串） */
+/* 第三讲讲义 · 守护神咒（键名与 index.js 的 index 对应） */
 window.LESSON_TEXT = window.LESSON_TEXT || {};
 
 window.LESSON_TEXT["3"] = `
